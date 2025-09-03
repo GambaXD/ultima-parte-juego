@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bucidue3bytob"
+path="res://.godot/imported/dialogo_4.dialogue-f1ffa341168c2bc8346410bfe49acab2.tres"
+
+[deps]
+
+source_file="res://dialogos/dialogo_4.dialogue"
+dest_files=["res://.godot/imported/dialogo_4.dialogue-f1ffa341168c2bc8346410bfe49acab2.tres"]
+
+[params]
+
+defaults=true

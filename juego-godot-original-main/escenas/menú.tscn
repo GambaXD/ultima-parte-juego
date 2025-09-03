@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3 uid="uid://ceqt2i4blffi6"]
+
+[ext_resource type="Texture2D" uid="uid://dbh712i8vr0qx" path="res://fondo/fondoMenu.png" id="1_1p82l"]
+[ext_resource type="Script" uid="uid://dlbh376mphbv4" path="res://codigo/Botones_Jugar_Salir.gd" id="3_dmi2i"]
+[ext_resource type="AudioStream" uid="uid://djhnskilatan5" path="res://Música/My Last Dream - Pix (youtube).mp3" id="4_nr5xo"]
+
+[node name="Menú" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxBotones" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.769
+anchor_right = 0.5
+anchor_bottom = 0.769
+offset_left = -185.0
+offset_top = -118.312
+offset_right = 190.0
+offset_bottom = 146.688
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxBotones"]
+position = Vector2(187, -52)
+scale = Vector2(0.899529, 0.906294)
+texture = ExtResource("1_1p82l")
+
+[node name="Jugar" type="Button" parent="VBoxBotones/Sprite2D"]
+offset_left = -155.0
+offset_top = 142.0
+offset_right = 118.0
+offset_bottom = 199.0
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Jugar"
+flat = true
+script = ExtResource("3_dmi2i")
+
+[node name="Salir" type="Button" parent="VBoxBotones/Sprite2D"]
+offset_left = -127.0
+offset_top = 242.0
+offset_right = 87.0
+offset_bottom = 301.0
+theme_override_colors/font_hover_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Salir"
+flat = true
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_nr5xo")
+autoplay = true
+
+[connection signal="pressed" from="VBoxBotones/Sprite2D/Jugar" to="VBoxBotones/Sprite2D/Jugar" method="_on_pressed"]
+[connection signal="pressed" from="VBoxBotones/Sprite2D/Salir" to="VBoxBotones/Sprite2D/Jugar" method="_on_salir_pressed"]

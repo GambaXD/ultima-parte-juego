@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c02xda2t4efa7"
+path="res://.godot/imported/dialogo_2.dialogue-16f2cea6f47cabbb0efc64c13f99e268.tres"
+
+[deps]
+
+source_file="res://dialogos/dialogo_2.dialogue"
+dest_files=["res://.godot/imported/dialogo_2.dialogue-16f2cea6f47cabbb0efc64c13f99e268.tres"]
+
+[params]
+
+defaults=true

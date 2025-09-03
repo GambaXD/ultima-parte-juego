@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bss2hv1wugyvb"]
+
+[ext_resource type="Texture2D" uid="uid://dx7ty66mky3vp" path="res://tiles/Ladder1 (1).png" id="1_b5bdj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6eams"]
+size = Vector2(60, 6)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Ladder1(1)" type="Sprite2D" parent="."]
+position = Vector2(361.75, 632.5)
+scale = Vector2(0.948534, 0.703705)
+texture = ExtResource("1_b5bdj")
+region_enabled = true
+region_rect = Rect2(30, 50, 68, 27)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(362, 629)
+shape = SubResource("RectangleShape2D_6eams")
+one_way_collision = true

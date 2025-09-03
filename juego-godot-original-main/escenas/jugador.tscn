@@ -1,0 +1,170 @@
+[gd_scene load_steps=11 format=3 uid="uid://cet4chej7qhvc"]
+
+[ext_resource type="Script" uid="uid://wptyae40km2p" path="res://codigo/jugador.gd" id="1_jpodt"]
+[ext_resource type="Texture2D" uid="uid://b0p2q0f3xjtt2" path="res://doncella/Woman_walk.png" id="2_njcx7"]
+[ext_resource type="Texture2D" uid="uid://dhya5q8ytexj1" path="res://doncella/Woman_idle.png" id="2_xutah"]
+[ext_resource type="AudioStream" uid="uid://djifdxxvy36k1" path="res://Sonidos/sfx_jump_07-80241.mp3" id="4_xutah"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_di65y"]
+size = Vector2(11, 32)
+
+[sub_resource type="Animation" id="Animation_as36m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:hframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_xutah")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ovq70"]
+resource_name = "correr"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_njcx7")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [12]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.333333, 0.533333, 0.733333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [2, 4, 6, 8, 10]
+}
+
+[sub_resource type="Animation" id="Animation_gjfif"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_xutah")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 2, 4, 6]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4mp40"]
+_data = {
+&"RESET": SubResource("Animation_as36m"),
+&"correr": SubResource("Animation_ovq70"),
+&"idle": SubResource("Animation_gjfif")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xutah"]
+size = Vector2(52, 20)
+
+[node name="jugador" type="CharacterBody2D"]
+z_index = 5
+position = Vector2(568, 329)
+script = ExtResource("1_jpodt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3.5, 1)
+scale = Vector2(1.29167, 1)
+texture = ExtResource("2_xutah")
+hframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4.5, 8)
+shape = SubResource("RectangleShape2D_di65y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4mp40")
+}
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, 6)
+stream = ExtResource("4_xutah")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(4, 9)
+shape = SubResource("RectangleShape2D_xutah")

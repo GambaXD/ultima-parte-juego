@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://ce6isvfcffxgp"]
+
+[ext_resource type="Script" uid="uid://drkspa8gmkiov" path="res://codigo/zona_muerta.gd" id="1_ec2sw"]
+
+[node name="zona de muerte xd" type="Area2D"]
+script = ExtResource("1_ec2sw")
+
+[node name="tiempo" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="tiempo" to="." method="_on_tiempo_timeout"]
